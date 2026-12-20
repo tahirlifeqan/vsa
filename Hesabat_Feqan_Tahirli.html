@@ -220,7 +220,9 @@
   <h2>5. Texniki Refleksiya və AI Şəffaflıq Bəyanatı (2.0 bal)</h2>
   <p><strong>Texniki refleksiya:</strong> Əsas bug Max-Heap-in eyni təcililikli xəstələrdə FIFO sırasını qarışdırması idi — <code>ArrivalOrder</code> sahəsi ilə həll etdim. Polinom heşdə overflow olmasın deyə <code>ulong</code> və aralıq modul <code>(h % P)</code> istifadə etdim. N &gt; 10⁷ olduqda təcililik 1–10 arası məhdud olduğu üçün 10 dənə FIFO növbəsi (Bucket Queue) ilə qeydiyyat/qəbulu O(1) etmək, tarixçəni isə paylanmış heş bazasına (Redis/RocksDB) + Bloom Filter-ə köçürmək olar.</p>
   <div class="note">
-    <strong>AI Şəffaflıq Bəyanatı:</strong> Bu işdə <strong>Gemini (Antigravity)</strong> alətindən layihəni sadələşdirmək, 8 edge-case testini yoxlamaq, SVG qrafikləri çıxarmaq və hesabatı tərtib etmək üçün istifadə etmişəm. Kodun əsas məntiqini və funksiyalarını şifahi izah etməyə hazıram.
+    <strong>AI Şəffaflıq Bəyanatı:</strong> Bu işdə <strong>Gemini (Antigravity)</strong> alətindən layihəni sadələşdirmək, 8 edge-case testini yoxlamaq, SVG qrafikləri çıxarmaq və hesabatı tərtib etmək üçün istifadə etmişəm.<br>
+    <strong>İstifadə olunan sorğular (Prompts):</strong> (1) "Max-Heap-də eyni təcililikli xəstələrdə FIFO-nu necə qoruyum?" · (2) "Hazır kitabxana olmadan C#-da Sorted Array vs Max-Heap + Hash Table kodunu sadə şəkildə qur." · (3) "N=1000, 10000, 100000 benchmark qrafiklərini çıxar."<br>
+    Kodun əsas məntiqini və funksiyalarını şifahi izah etməyə hazıram.
   </div>
 </div>
 </body>
