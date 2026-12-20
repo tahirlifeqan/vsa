@@ -17,7 +17,6 @@
 - `Program.cs` — 8 Unit/Edge-Case testi və benchmark icrası
 - `benchmark.py` — `N = 1,000 / 10,000 / 100,000` real ölçmə və SVG qrafik çıxarışı
 - `results/` — ölçmə cədvəli (`benchmark_results.csv`) və 3 qrafik
-- `Hesabat_Feqan_Tahirli.pdf` — təhvil üçün tam PDF hesabat
 
 ---
 
