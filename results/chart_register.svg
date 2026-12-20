@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" style="font-family: Segoe UI, Arial, sans-serif; background: #ffffff;">
+  <rect x="0" y="0" width="760" height="420" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="380.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Xəstə Qeydiyyatı (Register) Müddəti Müqayisəsi</text>
+  <text x="380.0" y="48" text-anchor="middle" font-size="12" fill="#64748b">N müraciətin növbəyə və tarixçəyə əlavə edilməsi: O(N²) vs O(N log N)</text>
+  <line x1="85" y1="345.0" x2="720" y2="345.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+  <text x="75" y="349.0" text-anchor="end" font-size="11" fill="#475569">0.1 ms</text>
+  <line x1="85" y1="291.0" x2="720" y2="291.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+  <text x="75" y="295.0" text-anchor="end" font-size="11" fill="#475569">1 ms</text>
+  <line x1="85" y1="237.0" x2="720" y2="237.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+  <text x="75" y="241.0" text-anchor="end" font-size="11" fill="#475569">10 ms</text>
+  <line x1="85" y1="183.0" x2="720" y2="183.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+  <text x="75" y="187.0" text-anchor="end" font-size="11" fill="#475569">100 ms</text>
+  <line x1="85" y1="129.0" x2="720" y2="129.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+  <text x="75" y="133.0" text-anchor="end" font-size="11" fill="#475569">1000 ms</text>
+  <line x1="85" y1="75.0" x2="720" y2="75.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+  <text x="75" y="79.0" text-anchor="end" font-size="11" fill="#475569">10000 ms</text>
+  <line x1="85" y1="75" x2="85" y2="345" stroke="#334155" stroke-width="1.5"/>
+  <line x1="85" y1="345" x2="720" y2="345" stroke="#334155" stroke-width="1.5"/>
+  <text x="20" y="210.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 20 210.0)">İcra müddəti (ms) — loqarifmik şkala</text>
+  <rect x="127.8" y="286.3" width="58.0" height="58.7" rx="4" fill="#ef4444"/>
+  <text x="156.8" y="280.3" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">1.22</text>
+  <rect x="195.8" y="254.7" width="58.0" height="90.3" rx="4" fill="#0d9488"/>
+  <text x="224.8" y="248.7" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">4.69</text>
+  <text x="190.8" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">N = 1,000</text>
+  <text x="190.8" y="382" text-anchor="middle" font-size="11" fill="#0f766e">(0.3x sürətli)</text>
+  <rect x="339.5" y="207.3" width="58.0" height="137.7" rx="4" fill="#ef4444"/>
+  <text x="368.5" y="201.3" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">35.53</text>
+  <rect x="407.5" y="192.3" width="58.0" height="152.7" rx="4" fill="#0d9488"/>
+  <text x="436.5" y="186.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">67.14</text>
+  <text x="402.5" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">N = 10,000</text>
+  <text x="402.5" y="382" text-anchor="middle" font-size="11" fill="#0f766e">(0.5x sürətli)</text>
+  <rect x="551.2" y="108.9" width="58.0" height="236.1" rx="4" fill="#ef4444"/>
+  <text x="580.2" y="102.9" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">2360.18</text>
+  <rect x="619.2" y="117.4" width="58.0" height="227.6" rx="4" fill="#0d9488"/>
+  <text x="648.2" y="111.4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">1636.49</text>
+  <text x="614.2" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">N = 100,000</text>
+  <text x="614.2" y="382" text-anchor="middle" font-size="11" fill="#0f766e">(1.4x sürətli)</text>
+  <rect x="390" y="388" width="12" height="12" rx="2" fill="#ef4444"/>
+  <text x="408" y="398" font-size="12" fill="#334155">Sıralı Massiv (Sorted Array)</text>
+  <rect x="575" y="388" width="12" height="12" rx="2" fill="#0d9488"/>
+  <text x="593" y="398" font-size="12" fill="#334155">Max-Heap + Heş Cədvəli</text>
+</svg>
