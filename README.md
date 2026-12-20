@@ -6,7 +6,11 @@
 - **Müəllim:** Şamil Hümbətov
 - **Tarix:** 20 dekabr 2026
 
-Əvvəlki laboratoriya işlərim: [Lab 2 (Linked List, Stack, Queue)](https://github.com/tahirlifeqan/VSA-LAB2-hw) · [Lab 4 (Hash Tables)](https://github.com/Frida48/VSA_LAB4)
+**Semestr boyu laboratoriya işlərim:**
+- **Lab 1** — Singly Linked List (`Part1_Portfolio.cs`)
+- **Lab 2** — Linked List, Stack, Queue ([VSA-LAB2-hw](https://github.com/tahirlifeqan/VSA-LAB2-hw) · `Part1_Portfolio.cs`)
+- **Lab 3** — Queue və Prioritetli Növbə (`Part1_Portfolio.cs` · `Part2_EmergencySystem.cs`)
+- **Lab 4** — Hash Tables: Separate Chaining & Open Addressing ([VSA_LAB4](https://github.com/Frida48/VSA_LAB4) · `Part1_Portfolio.cs`)
 
 ---
 
