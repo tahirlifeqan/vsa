@@ -21,12 +21,16 @@
 
 ---
 
-## I Hissə: Praktik Kodlaşdırma Portfoliosu (4 Mövzu)
+## I Hissə: Praktik Kodlaşdırma Portfoliosu (Lab 1–4 və 4 Mövzu)
 
 Bütün strukturları hazır `List`, `Dictionary`, `PriorityQueue`, `Array.Sort` istifadə etmədən özüm sıfırdan yazmışam (`Part1_Portfolio.cs`):
-1. **Xətti strukturlar (Lab 1–3):** `PlaylistLinkedList` (əlavə etmə, axtarış, silmə, yerində `Reverse`), `UndoStack` (LIFO), `PrintQueue` (FIFO).
+1. **Xətti strukturlar (Lab 1, Lab 2, Lab 3):**
+   - **Lab 1:** `SinglyLinkedList` (`AddFirst`, `AddLast`, `InsertAfter`, `Search`, `Delete`, `GetMin`, `GetMax`, yerində `Reverse`).
+   - **Lab 2–3:** `UndoStack` (LIFO, `Push`/`Pop` $O(1)$) və `PrintQueue` (FIFO, `Enqueue`/`Dequeue` $O(1)$).
 2. **Rekursiv və çeşidləmə:** `SimpleSorts.MergeSort` (sabit, $\Theta(n \log n)$) və `SimpleSorts.QuickSort` (orta elementi pivot seçməklə).
-3. **Axtarış / Heş strukturu (Lab 4):** `SimpleHashTable` — Separate Chaining, polinom heş ($a=37$) və MAD sıxışdırma.
+3. **Axtarış / Heş strukturu (Lab 4):**
+   - **Tapşırıq 1:** `SeparateChainingHash` — Polinom heş ($a=37$) + MAD sıxışdırma + dinamik böyümə ($\lambda \ge 1.0$) və kiçilmə ($\lambda < 0.25$).
+   - **Tapşırıq 2:** `OpenAddressingHash` — Quadratic Probing ($H_i = (H_{i-1} + 2i - 1) \bmod N$) + `DELETED` (Lazy Deletion) + Rehash ($\lambda > 0.5$).
 4. **Qeyri-xətti struktur:** `SimpleBST` — əlavə etmə, axtarış, 0/1/2 uşaqlı silmə və In-Order sıralı çıxış.
 
 ---

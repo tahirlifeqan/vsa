@@ -3,80 +3,98 @@ using System;
 namespace VsaPortfolio
 {
     // =========================================================================
-    // I HISSE: PRAKTIK KODLASDIRMA PORTFOLIOSU (4 MOVZU)
+    // I HISSE: PRAKTIK KODLASDIRMA PORTFOLIOSU (SEMESTR LAB 1-4 + 4 MOVZU)
     // Qeyd: Hazir List, Dictionary, Stack, Queue ve ya Array.Sort istifade olunmayib.
     // =========================================================================
 
     // -------------------------------------------------------------------------
-    // 1. XETTI STRUKTURLAR (Lab 1-3: Linked List, Stack, Queue)
+    // 1. XETTI STRUKTURLAR (Lab 1, Lab 2, Lab 3)
     // -------------------------------------------------------------------------
-    public class SongNode
-    {
-        public int Id;
-        public string Name;
-        public string Artist;
-        public SongNode Next;
 
-        public SongNode(int id, string name, string artist)
-        {
-            Id = id;
-            Name = name;
-            Artist = artist;
-        }
+    // Lab 1: Singly Linked List (AddFirst, AddLast, InsertAfter, Delete, Search, Min/Max, Reverse)
+    public class IntNode
+    {
+        public int Value;
+        public IntNode Next;
+        public IntNode(int value) { Value = value; }
     }
 
-    public class PlaylistLinkedList
+    public class SinglyLinkedList
     {
-        private SongNode _head;
+        private IntNode _head;
         public int Count { get; private set; }
 
-        // Sona elave etme - O(n)
-        public void AddLast(int id, string name, string artist)
+        public void AddFirst(int val) // O(1)
         {
-            SongNode node = new SongNode(id, name, artist);
-            if (_head == null) { _head = node; Count++; return; }
+            IntNode node = new IntNode(val);
+            node.Next = _head;
+            _head = node;
+            Count++;
+        }
 
-            SongNode cur = _head;
+        public void AddLast(int val) // O(n)
+        {
+            IntNode node = new IntNode(val);
+            if (_head == null) { _head = node; Count++; return; }
+            IntNode cur = _head;
             while (cur.Next != null) cur = cur.Next;
             cur.Next = node;
             Count++;
         }
 
-        // ID ile axtaris - O(n)
-        public SongNode Search(int id)
+        public bool InsertAfter(int target, int newVal) // O(n)
         {
-            SongNode cur = _head;
-            while (cur != null)
-            {
-                if (cur.Id == id) return cur;
-                cur = cur.Next;
-            }
-            return null;
+            IntNode cur = _head;
+            while (cur != null && cur.Value != target) cur = cur.Next;
+            if (cur == null) return false;
+            IntNode node = new IntNode(newVal);
+            node.Next = cur.Next;
+            cur.Next = node;
+            Count++;
+            return true;
         }
 
-        // ID ile silme - O(n)
-        public bool Delete(int id)
+        public bool Search(int val) // O(n)
+        {
+            IntNode cur = _head;
+            while (cur != null) { if (cur.Value == val) return true; cur = cur.Next; }
+            return false;
+        }
+
+        public bool Delete(int val) // O(n)
         {
             if (_head == null) return false;
-            if (_head.Id == id) { _head = _head.Next; Count--; return true; }
-
-            SongNode cur = _head;
-            while (cur.Next != null && cur.Next.Id != id) cur = cur.Next;
+            if (_head.Value == val) { _head = _head.Next; Count--; return true; }
+            IntNode cur = _head;
+            while (cur.Next != null && cur.Next.Value != val) cur = cur.Next;
             if (cur.Next == null) return false;
-
             cur.Next = cur.Next.Next;
             Count--;
             return true;
         }
 
-        // Siyahini yerinde tersine cevirme (Lab 1) - O(n) vaxt, O(1) yaddas
-        public void Reverse()
+        public int GetMin() // O(n)
         {
-            SongNode prev = null;
-            SongNode cur = _head;
+            if (_head == null) throw new InvalidOperationException("Siyahi bosdur");
+            int min = _head.Value;
+            for (IntNode c = _head.Next; c != null; c = c.Next) if (c.Value < min) min = c.Value;
+            return min;
+        }
+
+        public int GetMax() // O(n)
+        {
+            if (_head == null) throw new InvalidOperationException("Siyahi bosdur");
+            int max = _head.Value;
+            for (IntNode c = _head.Next; c != null; c = c.Next) if (c.Value > max) max = c.Value;
+            return max;
+        }
+
+        public void Reverse() // O(n) vaxt, O(1) yaddas
+        {
+            IntNode prev = null, cur = _head;
             while (cur != null)
             {
-                SongNode next = cur.Next;
+                IntNode next = cur.Next;
                 cur.Next = prev;
                 prev = cur;
                 cur = next;
@@ -85,7 +103,8 @@ namespace VsaPortfolio
         }
     }
 
-    public class UndoStack // LIFO - Push/Pop O(1)
+    // Lab 2: Stack (Browser Undo History - LIFO, Push/Pop O(1))
+    public class UndoStack
     {
         private class Node
         {
@@ -97,11 +116,7 @@ namespace VsaPortfolio
         private Node _top;
         public int Count { get; private set; }
 
-        public void Push(string action)
-        {
-            _top = new Node(action, _top);
-            Count++;
-        }
+        public void Push(string action) { _top = new Node(action, _top); Count++; }
 
         public string Pop()
         {
@@ -113,22 +128,22 @@ namespace VsaPortfolio
         }
     }
 
-    public class PrintQueue // FIFO - Enqueue/Dequeue O(1)
+    // Lab 2 & Lab 3: Queue (Print / Aptek & Avtobus Novbesi - FIFO, Enqueue/Dequeue O(1))
+    public class PrintQueue
     {
         private class Node
         {
-            public string Student;
+            public string Person;
             public Node Next;
-            public Node(string student) { Student = student; }
+            public Node(string person) { Person = person; }
         }
 
-        private Node _front;
-        private Node _rear;
+        private Node _front, _rear;
         public int Count { get; private set; }
 
-        public void Enqueue(string student)
+        public void Enqueue(string person)
         {
-            Node node = new Node(student);
+            Node node = new Node(person);
             if (_rear == null) _front = _rear = node;
             else { _rear.Next = node; _rear = node; }
             Count++;
@@ -137,7 +152,7 @@ namespace VsaPortfolio
         public string Dequeue()
         {
             if (_front == null) return null;
-            string res = _front.Student;
+            string res = _front.Person;
             _front = _front.Next;
             if (_front == null) _rear = null;
             Count--;
@@ -190,11 +205,7 @@ namespace VsaPortfolio
             int i = low - 1;
             for (int j = low; j < high; j++)
             {
-                if (arr[j] <= pivot)
-                {
-                    i++;
-                    Swap(arr, i, j);
-                }
+                if (arr[j] <= pivot) { i++; Swap(arr, i, j); }
             }
             Swap(arr, i + 1, high);
             int p = i + 1;
@@ -203,38 +214,31 @@ namespace VsaPortfolio
             QuickSortRec(arr, p + 1, high);
         }
 
-        private static void Swap(int[] arr, int a, int b)
-        {
-            int t = arr[a]; arr[a] = arr[b]; arr[b] = t;
-        }
+        private static void Swap(int[] arr, int a, int b) { int t = arr[a]; arr[a] = arr[b]; arr[b] = t; }
     }
 
     // -------------------------------------------------------------------------
-    // 3. AXTARIS / HES STRUKTURU (Lab 4: Separate Chaining + MAD)
+    // 3. AXTARIS / HES STRUKTURLARI (Lab 4: Separate Chaining + Open Addressing)
     // -------------------------------------------------------------------------
-    public class SimpleHashTable
+
+    // Lab 4 - Tapsiriq 1: Separate Chaining + Polinom Hes (a=37) + MAD + Dinamik Resize/Shrink
+    public class SeparateChainingHash
     {
         private class Entry
         {
-            public string Key;
-            public string Value;
+            public string Key, Value;
             public Entry Next;
             public Entry(string k, string v, Entry next) { Key = k; Value = v; Next = next; }
         }
 
         private Entry[] _buckets;
         public int Count { get; private set; }
+        public double LoadFactor => (double)Count / _buckets.Length;
 
-        private const long P = 109345121L;
-        private const long A = 374123L;
-        private const long B = 82917L;
+        private const long P = 109345121L, A = 374123L, B = 82917L;
 
-        public SimpleHashTable(int size = 17)
-        {
-            _buckets = new Entry[size];
-        }
+        public SeparateChainingHash(int size = 11) { _buckets = new Entry[NextPrime(size)]; }
 
-        // Polinom hes (a=37) + MAD sixisdirma
         private int GetIndex(string key)
         {
             ulong h = 0;
@@ -246,25 +250,18 @@ namespace VsaPortfolio
         public void Put(string key, string value)
         {
             int idx = GetIndex(key);
-            Entry cur = _buckets[idx];
-            while (cur != null)
-            {
-                if (cur.Key == key) { cur.Value = value; return; }
-                cur = cur.Next;
-            }
+            for (Entry c = _buckets[idx]; c != null; c = c.Next)
+                if (c.Key == key) { c.Value = value; return; }
+
             _buckets[idx] = new Entry(key, value, _buckets[idx]);
             Count++;
+            if (LoadFactor >= 1.0) Rehash(NextPrime(_buckets.Length * 2));
         }
 
         public string Get(string key)
         {
-            int idx = GetIndex(key);
-            Entry cur = _buckets[idx];
-            while (cur != null)
-            {
-                if (cur.Key == key) return cur.Value;
-                cur = cur.Next;
-            }
+            for (Entry c = _buckets[GetIndex(key)]; c != null; c = c.Next)
+                if (c.Key == key) return c.Value;
             return null;
         }
 
@@ -279,13 +276,132 @@ namespace VsaPortfolio
                     if (prev == null) _buckets[idx] = cur.Next;
                     else prev.Next = cur.Next;
                     Count--;
+                    if (_buckets.Length > 11 && LoadFactor < 0.25) Rehash(NextPrime(_buckets.Length / 2));
                     return true;
                 }
-                prev = cur;
-                cur = cur.Next;
+                prev = cur; cur = cur.Next;
             }
             return false;
         }
+
+        private void Rehash(int newCap)
+        {
+            Entry[] old = _buckets;
+            _buckets = new Entry[newCap];
+            for (int i = 0; i < old.Length; i++)
+            {
+                Entry c = old[i];
+                while (c != null)
+                {
+                    Entry next = c.Next;
+                    int idx = GetIndex(c.Key);
+                    c.Next = _buckets[idx];
+                    _buckets[idx] = c;
+                    c = next;
+                }
+            }
+        }
+
+        private static bool IsPrime(int n)
+        {
+            if (n <= 1) return false;
+            if (n <= 3) return true;
+            if (n % 2 == 0 || n % 3 == 0) return false;
+            for (int i = 5; i * i <= n; i += 6) if (n % i == 0 || n % (i + 2) == 0) return false;
+            return true;
+        }
+
+        private static int NextPrime(int n) { if (n <= 2) return 2; if (n % 2 == 0) n++; while (!IsPrime(n)) n += 2; return n; }
+    }
+
+    // Lab 4 - Tapsiriq 2: Open Addressing (Quadratic Probing + Lazy Deletion - Firewall IP Blacklist)
+    public class OpenAddressingHash
+    {
+        private enum State { Empty, Active, Deleted }
+        private struct Slot { public string Key; public State State; }
+
+        private Slot[] _table;
+        private int _active, _occupied;
+        public int Count => _active;
+
+        public OpenAddressingHash(int size = 17) { _table = new Slot[NextPrime(size)]; }
+
+        private int Hash(string key)
+        {
+            ulong h = 0;
+            for (int i = 0; i < key.Length; i++) h = h * 37UL + key[i];
+            return (int)(h % (ulong)_table.Length);
+        }
+
+        public bool Insert(string ip)
+        {
+            if ((double)(_occupied + 1) / _table.Length > 0.5) Rehash(NextPrime(_table.Length * 2));
+            int pos = Hash(ip), firstDel = -1, step = 0;
+            while (_table[pos].State != State.Empty)
+            {
+                if (_table[pos].State == State.Active && _table[pos].Key == ip) return false;
+                if (_table[pos].State == State.Deleted && firstDel == -1) firstDel = pos;
+                step++;
+                pos = (pos + 2 * step - 1) % _table.Length; // Kvadratik addim: H_i = (H_{i-1} + 2i - 1) mod N
+            }
+            int target = firstDel != -1 ? firstDel : pos;
+            if (_table[target].State == State.Empty) _occupied++;
+            _table[target].Key = ip;
+            _table[target].State = State.Active;
+            _active++;
+            return true;
+        }
+
+        public bool Contains(string ip)
+        {
+            int pos = Hash(ip), step = 0;
+            while (_table[pos].State != State.Empty)
+            {
+                if (_table[pos].State == State.Active && _table[pos].Key == ip) return true;
+                step++;
+                pos = (pos + 2 * step - 1) % _table.Length;
+                if (step >= _table.Length) break;
+            }
+            return false;
+        }
+
+        public bool Remove(string ip) // Lazy Deletion: DELETED isaresi zenciri qirmir
+        {
+            int pos = Hash(ip), step = 0;
+            while (_table[pos].State != State.Empty)
+            {
+                if (_table[pos].State == State.Active && _table[pos].Key == ip)
+                {
+                    _table[pos].State = State.Deleted;
+                    _active--;
+                    return true;
+                }
+                step++;
+                pos = (pos + 2 * step - 1) % _table.Length;
+                if (step >= _table.Length) break;
+            }
+            return false;
+        }
+
+        private void Rehash(int newCap)
+        {
+            Slot[] old = _table;
+            _table = new Slot[newCap];
+            _active = _occupied = 0;
+            for (int i = 0; i < old.Length; i++)
+                if (old[i].State == State.Active) Insert(old[i].Key);
+        }
+
+        private static bool IsPrime(int n)
+        {
+            if (n <= 1) return false;
+            if (n <= 3) return true;
+            if (n % 2 == 0 || n % 3 == 0) return false;
+            for (int i = 5; i * i <= n; i += 6) if (n % i == 0 || n % (i + 2) == 0) return false;
+            return true;
+        }
+
+        private static int NextPrime(int n) { if (n <= 2) return 2; if (n % 2 == 0) n++; while (!IsPrime(n)) n += 2; return n; }
     }
 
     // -------------------------------------------------------------------------
@@ -343,7 +459,6 @@ namespace VsaPortfolio
                 if (node.Left == null) { Count--; return node.Right; }
                 if (node.Right == null) { Count--; return node.Left; }
 
-                // 2 usaqli hal: sag terefin en kiciyi ile evez edirik
                 Node minRight = node.Right;
                 while (minRight.Left != null) minRight = minRight.Left;
                 node.Key = minRight.Key;

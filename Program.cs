@@ -97,27 +97,34 @@ namespace VsaPortfolio
             }
             Console.WriteLine("  [PASS] 7. Carpaz dogrulama (500 tesadufi xeste)");
 
-            // 8. I Hisse modullari (LinkedList, Stack, Queue, Sort, Hash, BST)
-            var list = new PlaylistLinkedList();
-            list.AddLast(1, "A", "X"); list.AddLast(2, "B", "Y"); list.Reverse();
-            Assert(list.Delete(2) && list.Search(1) != null, "LinkedList xetasi");
+            // 8. I Hisse modullari (Lab 1-4: LinkedList, Stack, Queue, Sort, Hash, BST)
+            var list = new SinglyLinkedList();
+            list.AddLast(10); list.AddLast(20); list.AddFirst(5); list.InsertAfter(10, 15);
+            Assert(list.GetMin() == 5 && list.GetMax() == 20 && list.Search(15), "Lab 1 LinkedList xetasi");
+            list.Delete(15); list.Reverse();
+            Assert(list.Count == 3 && !list.Search(15), "Lab 1 Delete/Reverse xetasi");
 
             var st = new UndoStack(); st.Push("1"); st.Push("2");
-            Assert(st.Pop() == "2" && st.Pop() == "1", "Stack xetasi");
+            Assert(st.Pop() == "2" && st.Pop() == "1", "Lab 2 Stack xetasi");
 
             var q = new PrintQueue(); q.Enqueue("Ali"); q.Enqueue("Veli");
-            Assert(q.Dequeue() == "Ali" && q.Dequeue() == "Veli", "Queue xetasi");
+            Assert(q.Dequeue() == "Ali" && q.Dequeue() == "Veli", "Lab 2-3 Queue xetasi");
 
             int[] m = { 4, -1, 0, 4, 2 }, k = { 4, -1, 0, 4, 2 };
             SimpleSorts.MergeSort(m); SimpleSorts.QuickSort(k);
             Assert(m[0] == -1 && m[4] == 4 && k[0] == -1 && k[4] == 4, "Sort xetasi");
 
-            var ht = new SimpleHashTable(); ht.Put("ISBN1", "Weiss");
-            Assert(ht.Get("ISBN1") == "Weiss" && ht.Remove("ISBN1") && ht.Get("ISBN1") == null, "Hash xetasi");
+            var ht = new SeparateChainingHash(7);
+            for (int i = 0; i < 15; i++) ht.Put("ISBN" + i, "Kitab" + i);
+            Assert(ht.Get("ISBN5") == "Kitab5" && ht.Remove("ISBN5") && ht.Get("ISBN5") == null, "Lab 4 SeparateChaining xetasi");
+
+            var oa = new OpenAddressingHash(11);
+            oa.Insert("10.0.0.1"); oa.Insert("10.0.0.2"); oa.Remove("10.0.0.1");
+            Assert(!oa.Contains("10.0.0.1") && oa.Contains("10.0.0.2"), "Lab 4 OpenAddressing/LazyDeletion xetasi");
 
             var bst = new SimpleBST(); bst.Insert(50, "A"); bst.Insert(20, "B"); bst.Insert(70, "C");
             Assert(bst.Delete(50) && bst.InOrderKeys().Length == 2, "BST xetasi");
-            Console.WriteLine("  [PASS] 8. I Hisse (LinkedList, Stack, Queue, Sort, Hash, BST) testleri\n");
+            Console.WriteLine("  [PASS] 8. I Hisse (Lab 1-4: LinkedList, Stack, Queue, Sort, Hash, BST) testleri\n");
         }
 
         // 4-cu Bolme: Empirik Benchmark (N = 1,000, 10,000, 100,000)
